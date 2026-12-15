@@ -10,7 +10,7 @@
 
 ## 复现过程
 1. 浏览器进入DVWA，左侧选择XSS (Reflected) 模块
-2. 在输入框中输入 Playoad:
+2. 在输入框中输入 Payload:
    '<script>alert('hack')</script>'
 3. 点击Submit提交
 4. 页面弹出提示框显示'hack'，说明代码被成功执行。
