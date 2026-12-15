@@ -12,7 +12,9 @@
 1. 进入DVWA左侧菜单的Command Injection模块
 2. 正常输入ip，页面返回ping的结果，确认功能可以使用
 3. 输入Payload：
+   
    '(ip) | whoami'
+   
 4. 提交后，页面除ping结果外，额外出现了当前系统用户名(通常是'www-data')，说明命令被成功执行
 
 补充测试：把'whoami'换成'id' 'ls' 'cat/etc/passwd'均可执行，说明这是一个完整的命令执行入口
