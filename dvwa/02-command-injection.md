@@ -11,7 +11,7 @@
 ## 复现过程
 1. 进入DVWA左侧菜单的Command Injection模块
 2. 正常输入ip，页面返回ping的结果，确认功能可以使用
-3. 输入Payload：
+3. 输入 Payload：
    
    '(ip) | whoami'
    
