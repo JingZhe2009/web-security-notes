@@ -11,15 +11,15 @@
 ## 复现过程
 1. 浏览器进入DVWA，左侧选择XSS (Reflected) 模块
 2. 在输入框中输入 Payload:
-   '<script>alert('hack')</script>'
+   `<script>alert('hack')</script>`
 3. 点击Submit提交
-4. 页面弹出提示框显示'hack'，说明代码被成功执行。
+4. 页面弹出提示框显示`hack`，说明代码被成功执行。
 
 ## 危害
 攻击者可以利用此漏洞窃取用户的Cookie(劫持会话、冒充登录)、进行钓鱼攻击或网页挂马，严重威胁用户账号安全。
 
 ## 修复思路
-1. 对用户输入进行严格过来和转义 (如将'<'转为'&lt')
+1. 对用户输入进行严格过来和转义 (如将`<`转为`&lt`)
 2. 设置HTTPOnly，防止JavaScript读取敏感Cookie
 3. 开启内容安全策略(CSP)
 
