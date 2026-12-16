@@ -6,6 +6,7 @@
   - [DVWA Low - 反射型 XSS]_(dvwa/01-xss-reflected.md)_
   - [DVWA Low - 命令注入]_(dvwa/02-command-injection.md)_
   - [DVWA Low - 文件上传]_(dvwa/03-file-upload.md)_
+  - [DVWA Reflected XSS:Low→Medium/High 过滤与绕过]_(dvwa/04-xss-reflected-medium.md)_
 
 ## 环境
 kali + docker + DVWA
