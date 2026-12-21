@@ -8,6 +8,7 @@
   - [DVWA Low - 文件上传]_(dvwa/03-file-upload.md)_
   - [DVWA Reflected XSS:Low→Medium/High 过滤与绕过]_(dvwa/04-xss-reflected-medium.md)_
   - [XSS 验证修复与存储型 XSS 报告训练]_(dvwa/05-xss-fix-verify-stored-report.md)_
+  - [DVWA Low - 属性型 XSS]_(dvwa/06-xss-attribute-context.md)_
 
 ## 环境
 kali + docker + DVWA
