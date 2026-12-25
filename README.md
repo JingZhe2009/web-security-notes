@@ -10,6 +10,7 @@
   - [XSS 验证修复与存储型 XSS 报告训练]_(dvwa/05-xss-fix-verify-stored-report.md)_
   - [DVWA Low - 属性型 XSS]_(dvwa/06-xss-attribute-context.md)_
   - [DVWA Low -JS上下文 XSS]_(07-xss-js-context.md)_
+  - [XSS 防护面收口(07补充)]_(08-xss-protection-wrapup.md)_
 
 ## 环境
 kali + docker + DVWA
