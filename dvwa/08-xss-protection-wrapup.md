@@ -14,7 +14,7 @@
 ?name=';alert(1); //
 
 //经过htmlspecialchars→被转义为&#039;→payload变成：&#039;;alert(1);//
-//字符串内容是：&#029;;alert(1);// ，全程没有闭合
+//字符串内容是：&#039;;alert(1);// ，全程没有闭合
 ```
 
 ### 1.2 然而，这并不是正确答案
@@ -24,6 +24,12 @@
 |**语义错配**|用HTML的规则处理JS数据，输出的是HTML实体而不是JS字面量|
 |**二次解码**|这段数据如果被JS提取再塞入`innerHTML`，那么原本的`&#039;`会在HTML层解码回`'`，第二次进入JS时就成真引号了|
 |**不处理JS特有字符**|换行再单引号字符串里不合法，语法会报错|
+
+> **一个要澄清的误区**：不是"`\` 能绕过 `htmlspecialchars`"
+
+> `htmlspecialchars` 根本不用反斜杠转义，输入 `\'` 出来是 `\&#039;`，JS 里 `\&` 不是合法转义、退化成 `&`，剩 `&#039;`，照样不闭合
+
+> 反斜杠绕过针对的是**手写反斜杠转义**（`str_replace("'", "\\'", $s)`）：输入 `\'` 变成 `\\'`，`\\` 是字面反斜杠，后面那个 `'` 直接闭合——**这才叫绕过**。两种东西别混着记
 
 ### 1.3 `json_encode`才是正解
 
@@ -53,7 +59,7 @@ $name = '</script><script>alert(1)</script>';
 
 所以修复后的代码大概长这样：
 ```php
-echo '<script>bar name = ' . json_encode($nme, JSON_HEX_TAG) . ';</script>';
+echo '<script>var name = ' . json_encode($name, JSON_HEX_TAG) . ';</script>';
 ```
 > **注**：PHP的`json_encode`默认会把`/`转成`\/`，所以`</script>`默认会变成`<\script>`，**在PHP里默认已经挡了一层了**
 
