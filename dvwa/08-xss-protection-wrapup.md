@@ -53,7 +53,7 @@ $name = '</script><script>alert(1)</script>';
 
 所以修复后的代码大概长这样：
 ```php
-echo '<script>bar name = ' . json_encode($nme, JSON_HEX_TAG) . ';<script>';
+echo '<script>bar name = ' . json_encode($nme, JSON_HEX_TAG) . ';</script>';
 ```
 > **注**：PHP的`json_encode`默认会把`/`转成`\/`，所以`</script>`默认会变成`<\script>`，**在PHP里默认已经挡了一层了**
 
@@ -61,7 +61,7 @@ echo '<script>bar name = ' . json_encode($nme, JSON_HEX_TAG) . ';<script>';
 
 ### 2.1 危险不在定界符，在协议
 
-`javascript：`伪协议——攻击者**不需要闭合任何引号或定界符**，输入**`javascript:alert(1)`，浏览器看到开头的`javascript：`就把后续内容视作JS执行。同类型的危险协议还有`data：`、`vbscript：`
+`javascript:`伪协议——攻击者**不需要闭合任何引号或定界符**，输入**`javascript:alert(1)`，浏览器看到开头的`javascript：`就把后续内容视作JS执行。同类型的危险协议还有`data：`、`vbscript：`
 
 ```php
 echo '<a href="' . htmlspecialchars($_GET['url'], ENT_QUOTES) . '">链接</a>';
@@ -69,7 +69,7 @@ echo '<a href="' . htmlspecialchars($_GET['url'], ENT_QUOTES) . '">链接</a>';
 
 `htmlspecialchars`在这里**完全无效**——因为根本没有引号需要闭合，`javascript:alert(1)`里一个特殊字符都没有
 
-### 2.2 防护 = 协议白名单
+### 2.2 防护 = 协议白名单(URL验证)
 
 只放行 `http://`、`https://`，其余全部拒绝——也就是**协议白名单**，这能有效防御伪协议并且是URL独有的
 
@@ -80,7 +80,7 @@ if (preg_match('/^https?:\/\//i', $url)) {
     echo '<a href="' . htmlspecialchars($url, ENT_QUOTES) . '">链接</a>';
 }
 ```
-> #### 注意：然而，我们无法保证使用了`http://`或`https://`协议的链接就是安全的，所以依然存在安全隐患，需要URL验证
+> #### 注意：然而，我们无法保证使用了`http://`或`https://`协议的链接就是安全的，所以依然存在安全隐患，需要更细的域名白名单
 
 ## 三、XSS四种上下文防护对照表
 |上下文|正确防御|理由|
